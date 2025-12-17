@@ -1,255 +1,255 @@
 # Personal Expense Tracker - Flutter + Supabase
 
-تطبيق Flutter كامل لتتبع المصروفات الشخصية مع استخدام Supabase كخلفية (Backend) للمصادقة وقاعدة البيانات والتحديثات الفورية.
+A comprehensive Flutter application for tracking personal expenses, leveraging Supabase for authentication, database, and real-time updates.
 
-## المميزات
+## Features
 
-- ✅ **المصادقة**: تسجيل الدخول والتسجيل باستخدام البريد الإلكتروني وكلمة المرور
-- ✅ **إدارة المصروفات**: إضافة، تعديل، حذف، وعرض جميع المصروفات
-- ✅ **التصفية**: تصفية المصروفات حسب التاريخ والفئة
-- ✅ **التحليلات**: رسوم بيانية تفاعلية (Pie Chart و Bar Chart)
-- ✅ **التحديثات الفورية**: تحديث تلقائي للقائمة عند إضافة أو تعديل أو حذف مصروفات
-- ✅ **واجهة مستخدم حديثة**: Material Design 3
+- ✅ **Authentication**: Sign up and log in with email and password.
+- ✅ **Expense Management**: Add, edit, delete, and view all expenses.
+- ✅ **Filtering**: Filter expenses by date and category.
+- ✅ **Analytics**: Interactive charts (Pie Chart and Bar Chart).
+- ✅ **Real-time Updates**: Automatic updates when expenses are added, edited, or deleted.
+- ✅ **Modern UI**: Built with Material Design 3.
 
-## المتطلبات الأساسية
+## Prerequisites
 
-قبل البدء، تأكد من تثبيت:
+Before starting, ensure you have the following installed:
 
-1. **Flutter SDK** (الإصدار 3.0.0 أو أحدث)
-   - تحميل من: https://flutter.dev/docs/get-started/install
-   - التحقق من التثبيت: `flutter doctor`
+1. **Flutter SDK** (version 3.0.0 or later)
+   - Download: [Flutter Installation Guide](https://flutter.dev/docs/get-started/install)
+   - Verify installation: `flutter doctor`
 
-2. **Supabase Account** (حساب مجاني)
-   - التسجيل من: https://supabase.com
+2. **Supabase Account** (Free tier available)
+   - Sign up: [Supabase](https://supabase.com)
 
-3. **Git** (اختياري)
+3. **Git** (Optional)
 
-## خطوات الإعداد
+## Setup Instructions
 
-### 1. إنشاء مشروع Supabase
+### 1. Create a Supabase Project
 
-1. اذهب إلى https://supabase.com وقم بتسجيل الدخول
-2. انقر على **"New Project"**
-3. أدخل:
-   - **Project Name**: `personal-expense-tracker` (أو أي اسم تفضله)
-   - **Database Password**: اختر كلمة مرور قوية واحفظها
-   - **Region**: اختر أقرب منطقة لك
-4. انقر على **"Create new project"** وانتظر حتى يكتمل الإعداد (قد يستغرق دقيقة أو دقيقتين)
+1. Log in to [Supabase](https://supabase.com).
+2. Click **"New Project"**.
+3. Provide the following details:
+   - **Project Name**: `personal-expense-tracker` (or any preferred name).
+   - **Database Password**: Choose a strong password and save it.
+   - **Region**: Select the nearest region.
+4. Click **"Create new project"** and wait for the setup to complete (this may take a minute or two).
 
-### 2. إعداد قاعدة البيانات
+### 2. Configure the Database
 
-1. في لوحة تحكم Supabase، اذهب إلى **SQL Editor** (في القائمة الجانبية)
-2. انقر على **"New query"**
-3. انسخ محتوى ملف `supabase_migration.sql` بالكامل
-4. الصق المحتوى في محرر SQL
-5. انقر على **"Run"** أو اضغط `Ctrl+Enter` (أو `Cmd+Enter` على Mac)
-6. يجب أن ترى رسالة نجاح
+1. Navigate to **SQL Editor** in the Supabase dashboard.
+2. Click **"New query"**.
+3. Copy the contents of the `supabase_migration.sql` file.
+4. Paste the content into the SQL editor.
+5. Click **"Run"** or press `Ctrl+Enter` (or `Cmd+Enter` on Mac).
+6. Ensure you see a success message.
 
-### 3. تفعيل Realtime
+### 3. Enable Realtime
 
-1. في لوحة تحكم Supabase، اذهب إلى **Database** > **Replication**
-2. ابحث عن جدول `expenses`
-3. انقر على التبديل بجانب `expenses` لتفعيل Realtime
-4. تأكد من أن الحالة أصبحت **"Active"**
+1. Go to **Database > Replication** in the Supabase dashboard.
+2. Locate the `expenses` table.
+3. Toggle the switch next to `expenses` to enable Realtime.
+4. Ensure the status is **"Active"**.
 
-### 4. الحصول على مفاتيح API
+### 4. Retrieve API Keys
 
-1. في لوحة تحكم Supabase، اذهب إلى **Settings** > **API**
-2. ستجد:
-   - **Project URL**: انسخ هذا الرابط
-   - **anon public key**: انسخ هذا المفتاح (المفتاح العام)
+1. Navigate to **Settings > API** in the Supabase dashboard.
+2. Copy the following:
+   - **Project URL**
+   - **anon public key**
 
-### 5. إعداد مشروع Flutter
+### 5. Set Up the Flutter Project
 
-1. **استنساخ أو فتح المشروع**:
+1. **Clone or Open the Project**:
    ```bash
    cd "C:\Users\Data-DCS\Documents\Personal Expense Tracker"
    ```
 
-2. **تثبيت التبعيات**:
+2. **Install Dependencies**:
    ```bash
    flutter pub get
    ```
 
-3. **إنشاء ملف `.env`**:
-   - انسخ ملف `.env.example` إلى `.env`
-   - افتح ملف `.env` في محرر النصوص
-   - استبدل `your_supabase_project_url_here` بـ Project URL من Supabase
-   - استبدل `your_supabase_anon_key_here` بـ anon public key من Supabase
-   
-   مثال:
+3. **Create a `.env` File**:
+   - Duplicate `.env.example` and rename it to `.env`.
+   - Open the `.env` file in a text editor.
+   - Replace `your_supabase_project_url_here` with your Supabase Project URL.
+   - Replace `your_supabase_anon_key_here` with your Supabase anon public key.
+
+   Example:
    ```
-   SUPABASE_URL=https://abcdefghijklmnop.supabase.co
-   SUPABASE_ANON_KEY=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImFiY2RlZmdoaWprbG1ub3AiLCJyb2xlIjoiYW5vbiIsImlhdCI6MTYxNjIzOTAyMiwiZXhwIjoxOTMxODE1MDIyfQ.abcdefghijklmnopqrstuvwxyz1234567890
+   SUPABASE_URL=https://your-project.supabase.co
+   SUPABASE_ANON_KEY=your-anon-key
    ```
 
-4. **إضافة ملف `.env` إلى `.gitignore`** (تم بالفعل)
+4. **Add `.env` to `.gitignore`** (already included).
 
-### 6. تشغيل التطبيق
+### 6. Run the Application
 
-#### على Android Emulator أو iOS Simulator:
+#### On Android Emulator or iOS Simulator:
 
 ```bash
 flutter run
 ```
 
-#### على جهاز Android حقيقي:
+#### On a Physical Android Device:
 
-1. فعّل **Developer Options** و **USB Debugging** على جهازك
-2. وصّل الجهاز بالكمبيوتر
-3. شغّل:
+1. Enable **Developer Options** and **USB Debugging** on your device.
+2. Connect the device to your computer.
+3. Run:
    ```bash
    flutter devices
    ```
-4. تأكد من ظهور جهازك، ثم:
+4. Ensure your device appears, then:
    ```bash
    flutter run
    ```
 
-#### على جهاز iOS (يتطلب Mac):
+#### On a Physical iOS Device (Mac required):
 
 ```bash
 flutter run
 ```
 
-## هيكل المشروع
+## Project Structure
 
 ```
 lib/
-├── main.dart                 # نقطة البداية وتكوين Supabase
+├── main.dart                 # Entry point and Supabase configuration
 ├── models/
-│   └── expense_model.dart    # نموذج بيانات المصروف
+│   └── expense_model.dart    # Expense data model
 ├── services/
-│   └── supabase_service.dart # خدمة Supabase (CRUD + Aggregation)
+│   └── supabase_service.dart # Supabase service (CRUD + Aggregation)
 ├── providers/
-│   ├── auth_provider.dart    # إدارة حالة المصادقة
-│   └── expense_provider.dart # إدارة حالة المصروفات
+│   ├── auth_provider.dart    # Authentication state management
+│   └── expense_provider.dart # Expense state management
 ├── screens/
-│   ├── login_screen.dart     # شاشة تسجيل الدخول/التسجيل
-│   ├── home_screen.dart      # شاشة الرئيسية (قائمة المصروفات)
-│   ├── add_edit_expense_screen.dart  # إضافة/تعديل مصروف
-│   ├── analytics_screen.dart  # شاشة التحليلات والرسوم البيانية
-│   └── profile_screen.dart   # شاشة الملف الشخصي
+│   ├── login_screen.dart     # Login/Sign-up screen
+│   ├── home_screen.dart      # Home screen (Expense list)
+│   ├── add_edit_expense_screen.dart  # Add/Edit expense screen
+│   ├── analytics_screen.dart  # Analytics and charts screen
+│   └── profile_screen.dart   # Profile screen
 ├── widgets/
-│   ├── expense_item.dart     # عنصر عرض المصروف
-│   └── category_selector.dart # اختيار الفئة
+│   ├── expense_item.dart     # Expense item widget
+│   └── category_selector.dart # Category selector widget
 └── utils/
-    └── constants.dart        # الثوابت (الفئات، الألوان، إلخ)
+    └── constants.dart        # Constants (categories, colors, etc.)
 ```
 
-## اختبار التطبيق
+## Testing the Application
 
-### قائمة الاختبار اليدوي
+### Manual Testing Checklist
 
-#### 1. المصادقة
-- [ ] فتح التطبيق - يجب أن تظهر شاشة تسجيل الدخول
-- [ ] إنشاء حساب جديد (Sign Up)
-- [ ] تسجيل الدخول بحساب موجود (Sign In)
-- [ ] تسجيل الخروج من شاشة Profile
+#### 1. Authentication
+- [ ] Open the app - Login screen should appear.
+- [ ] Create a new account (Sign Up).
+- [ ] Log in with an existing account (Sign In).
+- [ ] Log out from the Profile screen.
 
-#### 2. إدارة المصروفات
-- [ ] إضافة مصروف جديد (Add Expense)
-- [ ] تعديل مصروف موجود (اضغط على مصروف)
-- [ ] حذف مصروف (اضغط على أيقونة الحذف)
-- [ ] عرض قائمة جميع المصروفات
+#### 2. Expense Management
+- [ ] Add a new expense.
+- [ ] Edit an existing expense (tap on an expense).
+- [ ] Delete an expense (tap the delete icon).
+- [ ] View the list of all expenses.
 
-#### 3. التصفية
-- [ ] تصفية حسب التاريخ (Today, Last 7 Days, Last 30 Days, Custom Range)
-- [ ] تصفية حسب الفئة (Food, Transport, إلخ)
-- [ ] دمج التصفية (تاريخ + فئة)
+#### 3. Filtering
+- [ ] Filter by date (Today, Last 7 Days, Last 30 Days, Custom Range).
+- [ ] Filter by category (Food, Transport, etc.).
+- [ ] Combine filters (Date + Category).
 
-#### 4. التحليلات
-- [ ] عرض إجمالي المصروفات الشهرية
-- [ ] عرض Pie Chart للفئات
-- [ ] عرض Bar Chart للمصروفات اليومية
-- [ ] تغيير الشهر المعروض
+#### 4. Analytics
+- [ ] View total monthly expenses.
+- [ ] View Pie Chart for categories.
+- [ ] View Bar Chart for daily expenses.
+- [ ] Change the displayed month.
 
-#### 5. التحديثات الفورية
-- [ ] إضافة مصروف في جهاز/متصفح آخر - يجب أن يظهر تلقائياً
-- [ ] تعديل مصروف - يجب أن يتحدث تلقائياً
-- [ ] حذف مصروف - يجب أن يختفي تلقائياً
+#### 5. Real-time Updates
+- [ ] Add an expense on another device/browser - It should appear automatically.
+- [ ] Edit an expense - It should update automatically.
+- [ ] Delete an expense - It should disappear automatically.
 
-## استكشاف الأخطاء
+## Troubleshooting
 
-### خطأ: "SUPABASE_URL is not defined"
-- تأكد من إنشاء ملف `.env` في المجلد الرئيسي
-- تأكد من كتابة المفاتيح بشكل صحيح (بدون مسافات إضافية)
-- أعد تشغيل التطبيق بعد تعديل `.env`
+### Error: "SUPABASE_URL is not defined"
+- Ensure the `.env` file is created in the root directory.
+- Verify the keys are correctly entered (no extra spaces).
+- Restart the app after modifying `.env`.
 
-### خطأ: "Row Level Security policy violation"
-- تأكد من تشغيل ملف `supabase_migration.sql` بالكامل
-- تأكد من تفعيل RLS على جدول `expenses`
-- تحقق من السياسات (Policies) في Supabase Dashboard > Authentication > Policies
+### Error: "Row Level Security policy violation"
+- Ensure the `supabase_migration.sql` file is fully executed.
+- Verify RLS is enabled on the `expenses` table.
+- Check policies in Supabase Dashboard > Authentication > Policies.
 
-### خطأ: "Realtime subscription failed"
-- تأكد من تفعيل Realtime على جدول `expenses`
-- اذهب إلى Database > Replication في Supabase Dashboard
-- تأكد من أن Realtime مفعّل لجدول `expenses`
+### Error: "Realtime subscription failed"
+- Ensure Realtime is enabled on the `expenses` table.
+- Go to Database > Replication in the Supabase Dashboard.
+- Verify Realtime is active for the `expenses` table.
 
-### التطبيق لا يتحدث تلقائياً
-- تحقق من اتصال الإنترنت
-- تأكد من تفعيل Realtime في Supabase
-- أعد تشغيل التطبيق
+### App Not Updating Automatically
+- Check internet connection.
+- Ensure Realtime is enabled in Supabase.
+- Restart the app.
 
-### خطأ في تثبيت التبعيات
+### Dependency Installation Issues
 ```bash
 flutter clean
 flutter pub get
 ```
 
-## الأوامر المفيدة
+## Useful Commands
 
 ```bash
-# فحص إعدادات Flutter
+# Check Flutter setup
 flutter doctor
 
-# عرض الأجهزة المتاحة
+# List available devices
 flutter devices
 
-# تشغيل التطبيق في وضع التطوير
+# Run the app in development mode
 flutter run
 
-# بناء APK للإنتاج (Android)
+# Build production APK (Android)
 flutter build apk --release
 
-# بناء App Bundle للإنتاج (Android)
+# Build production App Bundle (Android)
 flutter build appbundle --release
 
-# بناء iOS (يتطلب Mac)
+# Build iOS (Mac required)
 flutter build ios --release
 ```
 
-## التقنيات المستخدمة
+## Technologies Used
 
-- **Flutter**: إطار عمل تطوير التطبيقات
-- **Supabase**: Backend كخدمة (BaaS) للمصادقة وقاعدة البيانات
-- **Provider**: إدارة الحالة
-- **fl_chart**: مكتبة الرسوم البيانية
-- **flutter_dotenv**: إدارة متغيرات البيئة
+- **Flutter**: Cross-platform app development framework.
+- **Supabase**: Backend-as-a-Service (BaaS) for authentication and database.
+- **Provider**: State management.
+- **fl_chart**: Charting library.
+- **flutter_dotenv**: Environment variable management.
 
-## الأمان
+## Security
 
-- ✅ Row Level Security (RLS) مفعّل - المستخدمون يرون فقط بياناتهم
-- ✅ المصادقة آمنة عبر Supabase Auth
-- ✅ لا يتم تخزين كلمات المرور في التطبيق
-- ✅ جميع الطلبات تتم عبر HTTPS
+- ✅ Row Level Security (RLS) enabled - Users can only see their data.
+- ✅ Secure authentication via Supabase Auth.
+- ✅ Passwords are not stored in the app.
+- ✅ All requests are made over HTTPS.
 
-## الدعم
+## Support
 
-إذا واجهت أي مشاكل:
+If you encounter any issues:
 
-1. تحقق من أن جميع الخطوات تم تنفيذها بشكل صحيح
-2. راجع قسم "استكشاف الأخطاء" أعلاه
-3. تحقق من سجلات Supabase Dashboard
-4. تحقق من سجلات Flutter: `flutter run -v`
+1. Verify all steps are correctly followed.
+2. Refer to the "Troubleshooting" section above.
+3. Check Supabase Dashboard logs.
+4. Check Flutter logs: `flutter run -v`.
 
-## الترخيص
+## License
 
-هذا المشروع مفتوح المصدر ومتاح للاستخدام الشخصي والتعليمي.
+This project is open-source and available for personal and educational use.
 
 ---
 
-**تم البناء بواسطة**: Flutter + Supabase  
-**الإصدار**: 1.0.0  
-**تاريخ الإنشاء**: 2024
+**Built with**: Flutter + Supabase  
+**Version**: 1.0.0  
+**Created**: 2024
 
