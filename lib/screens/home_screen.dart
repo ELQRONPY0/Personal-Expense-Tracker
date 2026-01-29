@@ -29,8 +29,9 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   void _loadExpenses() {
-    final expenseProvider = Provider.of<ExpenseProvider>(context, listen: false);
-    
+    final expenseProvider =
+        Provider.of<ExpenseProvider>(context, listen: false);
+
     if (_selectedFilter == 'All Time') {
       expenseProvider.fetchExpenses();
     } else {
@@ -102,12 +103,18 @@ class _HomeScreenState extends State<HomeScreen> {
               style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 16),
-            const Text('Date Range:', style: TextStyle(fontWeight: FontWeight.bold)),
+            const Text('Date Range:',
+                style: TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
-              children: ['All Time', 'Today', 'Last 7 Days', 'Last 30 Days', 'Custom Range']
-                  .map((filter) {
+              children: [
+                'All Time',
+                'Today',
+                'Last 7 Days',
+                'Last 30 Days',
+                'Custom Range'
+              ].map((filter) {
                 return ChoiceChip(
                   label: Text(filter),
                   selected: _selectedFilter == filter,
@@ -127,7 +134,8 @@ class _HomeScreenState extends State<HomeScreen> {
               }).toList(),
             ),
             const SizedBox(height: 16),
-            const Text('Category:', style: TextStyle(fontWeight: FontWeight.bold)),
+            const Text('Category:',
+                style: TextStyle(fontWeight: FontWeight.bold)),
             const SizedBox(height: 8),
             Wrap(
               spacing: 8,
@@ -218,7 +226,7 @@ class _HomeScreenState extends State<HomeScreen> {
                       'My Expenses',
                       style: TextStyle(
                         fontWeight: FontWeight.bold,
-                        fontSize: 24,
+                        fontSize: 22,
                         color: Colors.white,
                       ),
                     ),
@@ -261,7 +269,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const AnalyticsScreen()),
+                      MaterialPageRoute(
+                          builder: (context) => const AnalyticsScreen()),
                     );
                   },
                   tooltip: 'Analytics',
@@ -279,7 +288,8 @@ class _HomeScreenState extends State<HomeScreen> {
                   onPressed: () {
                     Navigator.push(
                       context,
-                      MaterialPageRoute(builder: (context) => const ProfileScreen()),
+                      MaterialPageRoute(
+                          builder: (context) => const ProfileScreen()),
                     );
                   },
                   tooltip: 'Profile',
@@ -371,14 +381,16 @@ class _HomeScreenState extends State<HomeScreen> {
           // Group expenses by date
           final Map<String, List<dynamic>> groupedExpenses = {};
           for (var expense in expenses) {
-            final dateKey = DateFormat('yyyy-MM-dd').format(expense.expenseDate);
+            final dateKey =
+                DateFormat('yyyy-MM-dd').format(expense.expenseDate);
             if (!groupedExpenses.containsKey(dateKey)) {
               groupedExpenses[dateKey] = [];
             }
             groupedExpenses[dateKey]!.add(expense);
           }
 
-          final sortedDates = groupedExpenses.keys.toList()..sort((a, b) => b.compareTo(a));
+          final sortedDates = groupedExpenses.keys.toList()
+            ..sort((a, b) => b.compareTo(a));
 
           return RefreshIndicator(
             onRefresh: () async {
@@ -419,7 +431,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         ),
                         const SizedBox(height: 8),
                         Text(
-                          NumberFormat.currency(symbol: '\$', decimalDigits: 2).format(totalExpenses),
+                          NumberFormat.currency(symbol: '\$', decimalDigits: 2)
+                              .format(totalExpenses),
                           style: const TextStyle(
                             color: Colors.white,
                             fontSize: 32,
@@ -430,7 +443,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         Row(
                           children: [
                             Container(
-                              padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
+                              padding: const EdgeInsets.symmetric(
+                                  horizontal: 12, vertical: 6),
                               decoration: BoxDecoration(
                                 color: Colors.white.withOpacity(0.2),
                                 borderRadius: BorderRadius.circular(20),
@@ -438,7 +452,8 @@ class _HomeScreenState extends State<HomeScreen> {
                               child: Row(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  const Icon(Icons.receipt_long, color: Colors.white, size: 16),
+                                  const Icon(Icons.receipt_long,
+                                      color: Colors.white, size: 16),
                                   const SizedBox(width: 6),
                                   Text(
                                     '${expenses.length} expenses',
@@ -474,7 +489,8 @@ class _HomeScreenState extends State<HomeScreen> {
                         children: [
                           Container(
                             margin: const EdgeInsets.fromLTRB(16, 16, 16, 8),
-                            padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+                            padding: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 12),
                             decoration: BoxDecoration(
                               color: Colors.grey.shade100,
                               borderRadius: BorderRadius.circular(12),
@@ -501,8 +517,10 @@ class _HomeScreenState extends State<HomeScreen> {
                                   ],
                                 ),
                                 Text(
-                                  NumberFormat.currency(symbol: '\$', decimalDigits: 2).format(total),
-                                  style: TextStyle(
+                                  NumberFormat.currency(
+                                          symbol: '\$', decimalDigits: 2)
+                                      .format(total),
+                                  style: const TextStyle(
                                     fontWeight: FontWeight.bold,
                                     fontSize: 14,
                                     color: const Color(0xFF6366F1),
@@ -511,58 +529,66 @@ class _HomeScreenState extends State<HomeScreen> {
                               ],
                             ),
                           ),
-                    ...dateExpenses.map((expense) {
-                      return ExpenseItem(
-                        expense: expense,
-                        onTap: () async {
-                          await Navigator.push(
-                            context,
-                            MaterialPageRoute(
-                              builder: (context) => AddEditExpenseScreen(expense: expense),
-                            ),
-                          );
-                          // Reload expenses after returning from edit screen
-                          _loadExpenses();
-                        },
-                        onDelete: () {
-                          showDialog(
-                            context: context,
-                            builder: (context) => AlertDialog(
-                              title: const Text('Delete Expense'),
-                              content: const Text('Are you sure you want to delete this expense?'),
-                              actions: [
-                                TextButton(
-                                  onPressed: () => Navigator.pop(context),
-                                  child: const Text('Cancel'),
-                                ),
-                                TextButton(
-                                  onPressed: () async {
-                                    Navigator.pop(context);
-                                    final success = await expenseProvider.deleteExpense(expense.id);
-                                    if (mounted) {
-                                      if (expenseProvider.errorMessage != null) {
-                                        ScaffoldMessenger.of(context).showSnackBar(
-                                          SnackBar(
-                                            content: Text(expenseProvider.errorMessage!),
-                                            backgroundColor: Colors.red,
-                                          ),
-                                        );
-                                      } else if (success) {
-                                        // Reload expenses to ensure sync
-                                        _loadExpenses();
-                                      }
-                                    }
-                                  },
-                                  child: const Text('Delete', style: TextStyle(color: Colors.red)),
-                                ),
-                              ],
-                            ),
-                          );
-                        },
+                          ...dateExpenses.map((expense) {
+                            return ExpenseItem(
+                              expense: expense,
+                              onTap: () async {
+                                await Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (context) =>
+                                        AddEditExpenseScreen(expense: expense),
+                                  ),
+                                );
+                                // Reload expenses after returning from edit screen
+                                _loadExpenses();
+                              },
+                              onDelete: () {
+                                showDialog(
+                                  context: context,
+                                  builder: (context) => AlertDialog(
+                                    title: const Text('Delete Expense'),
+                                    content: const Text(
+                                        'Are you sure you want to delete this expense?'),
+                                    actions: [
+                                      TextButton(
+                                        onPressed: () => Navigator.pop(context),
+                                        child: const Text('Cancel'),
+                                      ),
+                                      TextButton(
+                                        onPressed: () async {
+                                          Navigator.pop(context);
+                                          final success = await expenseProvider
+                                              .deleteExpense(expense.id);
+                                          if (mounted) {
+                                            if (expenseProvider.errorMessage !=
+                                                null) {
+                                              ScaffoldMessenger.of(context)
+                                                  .showSnackBar(
+                                                SnackBar(
+                                                  content: Text(expenseProvider
+                                                      .errorMessage!),
+                                                  backgroundColor: Colors.red,
+                                                ),
+                                              );
+                                            } else if (success) {
+                                              // Reload expenses to ensure sync
+                                              _loadExpenses();
+                                            }
+                                          }
+                                        },
+                                        child: const Text('Delete',
+                                            style:
+                                                TextStyle(color: Colors.red)),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
+                            );
+                          }).toList(),
+                        ],
                       );
-                        }).toList(),
-                      ],
-                    );
                     },
                     childCount: sortedDates.length,
                   ),
@@ -612,4 +638,3 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 }
-
